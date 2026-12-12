@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud de nacionalidad | República de Patoburgo</title>
+
+<style>
+:root {
+    --azul: #18365b;
+    --azul-oscuro: #102640;
+    --dorado: #b89a56;
+    --fondo: #f1f3f6;
+    --borde: #cbd2dc;
+    --texto: #202a36;
+    --verde: #236744;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.cabecera {
+    background: var(--azul-oscuro);
+    color: white;
+    padding: 25px 20px;
+    border-bottom: 5px solid var(--dorado);
+}
+
+.cabecera-interior {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.escudo {
+    width: 76px;
+    height: 90px;
+    border: 2px solid var(--dorado);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 39px;
+    flex-shrink: 0;
+}
+
+.cabecera h1 {
+    font-size: 23px;
+    margin: 0 0 5px;
+    letter-spacing: 0.4px;
+}
+
+.cabecera p {
+    margin: 3px 0;
+    color: #e0e6ef;
+}
+
+.contenedor {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+.tarjeta {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+    margin-bottom: 22px;
+    padding: 25px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+h2 {
+    color: var(--azul);
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+h3 {
+    color: var(--azul);
+    font-size: 17px;
+    border-bottom: 1px solid var(--borde);
+    padding-bottom: 8px;
+    margin: 25px 0 16px;
+}
+
+.introduccion {
+    margin-top: 0;
+    color: #536071;
+}
+
+.aviso {
+    background: #f8f5ed;
+    border-left: 4px solid var(--dorado);
+    padding: 13px 16px;
+    margin: 18px 0;
+}
+
+.cuadricula {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 22px;
+}
+
+.campo {
+    min-width: 0;
+}
+
+.campo.completo {
+    grid-column: 1 / -1;
+}
+
+label,
+.etiqueta {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #aeb8c5;
+    border-radius: 3px;
+    background: white;
+    color: var(--texto);
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #8daed5;
+    border-color: var(--azul);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.opcion {
+    display: flex;
+    align-items: flex-start;
+    font-weight: normal;
+    margin: 9px 0;
+}
+
+.opcion input {
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.ayuda {
+    font-size: 13px;
+    color: #596575;
+    margin-top: 5px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.separador {
+    border: 0;
+    border-top: 1px solid #dce1e8;
+    margin: 25px 0;
+}
+
+.botonera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+button {
+    border: 0;
+    border-radius: 3px;
+    padding: 12px 20px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton-principal {
+    background: var(--azul);
+    color: white;
+}
+
+.boton-principal:hover {
+    background: var(--azul-oscuro);
+}
+
+.boton-secundario {
+    background: #e7ebf0;
+    color: var(--texto);
+    border: 1px solid #c6ced8;
+}
+
+.boton-verde {
+    background: var(--verde);
+    color: white;
+}
+
+.botonera button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pregunta {
+    border-bottom: 1px solid #e0e4e9;
+    padding: 15px 0;
+}
+
+.pregunta:last-child {
+    border-bottom: 0;
+}
+
+.pregunta p {
+    font-weight: bold;
+    margin-top: 0;
+}
+
+.declaraciones {
+    padding: 15px;
+    background: #f7f8fa;
+    border: 1px solid #dce1e8;
+}
+
+.error {
+    color: #9e2424;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.estado {
+    background: #edf5ef;
+    border-left: 4px solid var(--verde);
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.resumen-seccion {
+    margin: 24px 0;
+}
+
+.resumen-seccion h3 {
+    margin-top: 0;
+}
+
+.resumen-tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.resumen-tabla th,
+.resumen-tabla td {
+    border: 1px solid #d7dde5;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.resumen-tabla th {
+    width: 35%;
+    background: #f1f4f8;
+}
+
+.numero-expediente {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--azul);
+    overflow-wrap: anywhere;
+}
+
+.pie {
+    text-align: center;
+    padding: 22px;
+    color: #667180;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .cuadricula {
+        grid-template-columns: 1fr;
+    }
+
+    .campo.completo {
+        grid-column: auto;
+    }
+
+    .tarjeta {
+        padding: 18px;
+    }
+
+    .cabecera-interior {
+        align-items: flex-start;
+    }
+
+    .escudo {
+        width: 55px;
+        height: 68px;
+        font-size: 29px;
+    }
+
+    .cabecera h1 {
+        font-size: 19px;
+    }
+
+    .resumen-tabla th {
+        width: 42%;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        font-size: 11pt;
+    }
+
+    .cabecera {
+        background: white !important;
+        color: black !important;
+        border-bottom: 3px solid #777;
+        padding: 10px 0;
+    }
+
+    .cabecera p {
+        color: black !important;
+    }
+
+    .escudo {
+        border-color: #777;
+    }
+
+    .contenedor {
+        max-width: none;
+        margin: 10px 0;
+        padding: 0;
+    }
+
+    .tarjeta {
+        border: 0;
+        box-shadow: none;
+        padding: 10px 0;
+    }
+
+    #formulario,
+    #revision,
+    .pie,
+    .no-imprimir {
+        display: none !important;
+    }
+
+    #resultado {
+        display: block !important;
+    }
+
+    #justificante {
+        display: block !important;
+    }
+
+    .resumen-tabla {
+        font-size: 10pt;
+    }
+
+    .resumen-tabla th,
+    .resumen-tabla td {
+        padding: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="cabecera">
+    <div class="cabecera-interior">
+        <div class="escudo" aria-hidden="true">⚜</div>
+        <div>
+            <h1>REPÚBLICA DE PATOBURGO</h1>
+            <p>Ministerio del Interior</p>
+            <p>Dirección General de Nacionalidad y Registro Civil</p>
+        </div>
+    </div>
+</header>
+
+<main class="contenedor">
+
+<section class="tarjeta" id="formulario">
+    <h2>Solicitud de adquisición de la nacionalidad</h2>
+    <p class="introduccion">
+        Formulario de solicitud y declaración de datos personales.
+        Cumplimente los campos y revise la información antes de confirmar
+        la presentación.
+    </p>
+
+    <div class="aviso">
+        Los campos marcados con asterisco (*) son obligatorios.
+        Compruebe que los datos introducidos sean correctos antes de continuar.
+    </div>
+
+    <form id="formSolicitud">
+
+        <h3>1. Datos personales</h3>
+
+        <div class="cuadricula">
+            <div class="campo">
+                <label for="nombre">Nombre *</label>
+                <input id="nombre" name="nombre" autocomplete="given-name" required>
+            </div>
+
+            <div class="campo">
+                <label for="apellidos">Apellidos *</label>
+                <input id="apellidos" name="apellidos" autocomplete="family-name" required>
+            </div>
+
+            <div class="campo">
+                <label for="fechaNacimiento">Fecha de nacimiento *</label>
+                <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+            </div>
+
+            <div class="campo">
+                <label for="lugarNacimiento">Lugar de nacimiento *</label>
+                <input id="lugarNacimiento" name="lugarNacimiento"
+                       placeholder="Localidad, región y país" required>
+            </div>
+
+            <div class="campo">
+                <label for="tipoDocumento">Tipo de documento de identidad *</label>
+                <select id="tipoDocumento" name="tipoDocumento" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="DNI">Documento nacional de identidad</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                    <option value="NIE">Número de identidad de extranjero</option>
+                    <option value="Documento extranjero">Documento de identidad extranjero</option>
+                    <option value="Otro">Otro documento</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="numeroDocumento">Número de documento *</label>
+                <input id="numeroDocumento" name="numeroDocumento"
+                       autocomplete="off" required>
+            </div>
+
+            <div class="campo completo oculto" id="campoOtroDocumento">
+                <label for="detalleDocumento">Especifique el documento *</label>
+                <input id="detalleDocumento" name="detalleDocumento">
+            </div>
+        </div>
+
+        <h3>2. Residencia y estado civil</h3>
+
+        <div class="cuadricula">
+            <div class="campo completo">
+                <label for="residencia">Lugar de residencia actual *</label>
+                <input id="residencia" name="residencia"
+                       placeholder="Dirección, localidad, región y país"
+                       autocomplete="street-address" required>
+                <div class="ayuda">
+                    Indique su domicilio o lugar de residencia habitual.
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="estadoCivil">Estado civil *</label>
+                <select id="estadoCivil" name="estadoCivil" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="Soltero/a">Soltero/a</option>
+                    <option value="Casado/a">Casado/a</option>
+                    <option value="Pareja de hecho">Pareja de hecho</option>
+                    <option value="Separado/a">Separado/a</option>
+                    <option value="Divorciado/a">Divorciado/a</option>
+                    <option value="Viudo/a">Viudo/a</option>
+                    <option value="Otro">Otro</option>
+                    <option value="Prefiero no indicarlo">Prefiero no indicarlo</option>
+                </select>
+            </div>
+
+            <div class="campo completo oculto" id="bloqueConyuge">
+                <label for="nacionalidadConyuge">
+                    ¿Su cónyuge posee la nacionalidad de Patoburgo? *
+                </label>
+                <select id="nacionalidadConyuge" name="nacionalidadConyuge">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Sí">Sí</option>
+                    <option value="No">No</option>
+                    <option value="Desconocido">Lo desconozco</option>
+                </select>
+                <div class="ayuda">
+                    Esta pregunta se muestra al seleccionar el estado civil «Casado/a».
+                </div>
+            </div>
+        </div>
+
+        <h3>3. Nacionalidad</h3>
+
+        <div class="cuadricula">
+            <div class="campo completo">
+                <label for="nacionalidadPrincipal">Nacionalidad principal *</label>
+                <input id="nacionalidadPrincipal" name="nacionalidadPrincipal"
+                       placeholder="Indique su nacionalidad" required>
+            </div>
+
+            <div class="campo">
+                <label for="dobleNacionalidad">¿Posee otra nacionalidad? *</label>
+                <select id="dobleNacionalidad" name="dobleNacionalidad" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="No">No</option>
+                    <option value="Sí">Sí</option>
+                </select>
+            </div>
+
+            <div class="campo completo oculto" id="bloqueSegundaNacionalidad">
+                <label for="segundaNacionalidad">Segunda nacionalidad *</label>
+                <input id="segundaNacionalidad" name="segundaNacionalidad"
+                       placeholder="Indique la segunda nacionalidad">
+            </div>
+
+            <div class="campo oculto" id="campoTieneTercera">
+                <label for="tieneTercera">¿Posee una tercera nacionalidad?</label>
+                <select id="tieneTercera" name="tieneTercera">
+                    <option value="">Seleccione una opción</option>
+                    <option value="No">No</option>
+                    <option value="Sí">Sí</option>
+                </select>
+            </div>
+
+            <div class="campo completo oculto" id="bloqueTerceraNacionalidad">
+                <label for="terceraNacionalidad">Tercera nacionalidad *</label>
+                <input id="terceraNacionalidad" name="terceraNacionalidad"
+                       placeholder="Indique la tercera nacionalidad">
+            </div>
+        </div>
+
+        <h3>4. Conocimientos generales de Patoburgo</h3>
+
+        <div class="pregunta">
+            <p>4.1. ¿Cuál es la capital de la República de Patoburgo? *</p>
+            <label class="opcion">
+                <input type="radio" name="capital" value="Patópolis" required>
+                Patópolis
+            </label>
+            <label class="opcion">
+                <input type="radio" name="capital" value="Villa Real">
+                Villa Real
+            </label>
+            <label class="opcion">
+                <input type="radio" name="capital" value="Puerto del Norte">
+                Puerto del Norte
+            </label>
+        </div>
+
+        <div class="pregunta">
+            <p>4.2. ¿Cuál es la institución que ejerce el poder legislativo? *</p>
+            <label class="opcion">
+                <input type="radio" name="legislativo" value="Asamblea Nacional" required>
+                Asamblea Nacional
+            </label>
+            <label class="opcion">
+                <input type="radio" name="legislativo" value="Consejo Municipal">
+                Consejo Municipal
+            </label>
+            <label class="opcion">
+                <input type="radio" name="legislativo" value="Tribunal Supremo">
+                Tribunal Supremo
+            </label>
+        </div>
+
+        <div class="pregunta">
+            <p>4.3. ¿Qué norma constituye la base del ordenamiento jurídico? *</p>
+            <label class="opcion">
+                <input type="radio" name="norma" value="Constitución" required>
+                La Constitución
+            </label>
+            <label class="opcion">
+                <input type="radio" name="norma" value="Reglamento local">
+                El reglamento local
+            </label>
+            <label class="opcion">
+                <input type="radio" name="norma" value="Decreto municipal">
+                El decreto municipal
+            </label>
+        </div>
+
+        <h3>5. Declaraciones del solicitante</h3>
+
+        <div class="declaraciones">
+            <label class="opcion">
+                <input type="checkbox" name="declaracionDatos" required>
+                Declaro que los datos personales consignados en esta solicitud
+                son completos y correctos. *
+            </label>
+
+            <label class="opcion">
+                <input type="checkbox" name="declaracionDocumentos" required>
+                Declaro que los datos de identificación y nacionalidad
+                corresponden a mi situación personal. *
+            </label>
+
+            <label class="opcion">
+                <input type="checkbox" name="declaracionCompromiso" required>
+                Declaro conocer las obligaciones derivadas de la solicitud
+                y me comprometo a cumplir la normativa aplicable. *
+            </label>
+        </div>
+
+        <p id="errores" class="error" role="alert"></p>
+
+        <div class="botonera">
+            <button type="submit" class="boton-principal">
+                Revisar solicitud
+            </button>
+            <button type="reset" class="boton-secundario">
+                Borrar formulario
+            </button>
+        </div>
+    </form>
+</section>
+
+<section id="revision" class="tarjeta oculto">
+    <h2>Revisión de la solicitud</h2>
+    <p class="introduccion">
+        Compruebe los datos antes de confirmar la presentación.
+    </p>
+
+    <div class="aviso">
+        La confirmación generará un número de expediente y un justificante
+        con los datos que aparecen a continuación.
+    </div>
+
+    <div id="resumen"></div>
+
+    <p id="errorRevision" class="error" role="alert"></p>
+
+    <div class="botonera">
+        <button type="button" id="editar" class="boton-secundario">
+            Volver y corregir
+        </button>
+        <button type="button" id="confirmar" class="boton-principal">
+            Confirmar y presentar solicitud
+        </button>
+    </div>
+</section>
+
+<section id="resultado" class="tarjeta oculto">
+    <div class="estado">
+        <strong>Solicitud registrada correctamente.</strong>
+        <div>Se ha generado el siguiente número de expediente:</div>
+        <div class="numero-expediente" id="numeroExpediente"></div>
+    </div>
+
+    <div id="justificante">
+        <h2>Justificante de presentación</h2>
+        <p class="introduccion">
+            República de Patoburgo · Ministerio del Interior
+        </p>
+
+        <hr class="separador">
+
+        <div id="datosJustificante"></div>
+
+        <hr class="separador">
+
+        <p>
+            El presente documento acredita la generación de un justificante
+            de presentación con el número de expediente indicado.
+        </p>
+
+        <p id="fechaPresentacion"></p>
+    </div>
+
+    <div class="botonera no-imprimir">
+        <button type="button" class="boton-principal" id="imprimir">
+            Imprimir justificante
+        </button>
+        <button type="button" class="boton-secundario" id="nuevaSolicitud">
+            Nueva solicitud
+        </button>
+    </div>
+</section>
+
+</main>
+
+<footer class="pie">
+    República de Patoburgo · Ministerio del Interior · Dirección General de
+    Nacionalidad y Registro Civil
+</footer>
+
+<script>
+const formulario = document.getElementById("formSolicitud");
+const tipoDocumento = document.getElementById("tipoDocumento");
+const estadoCivil = document.getElementById("estadoCivil");
+const nacionalidadConyuge = document.getElementById("nacionalidadConyuge");
+const dobleNacionalidad = document.getElementById("dobleNacionalidad");
+const tieneTercera = document.getElementById("tieneTercera");
+
+const campoOtroDocumento = document.getElementById("campoOtroDocumento");
+const detalleDocumento = document.getElementById("detalleDocumento");
+
+const bloqueConyuge = document.getElementById("bloqueConyuge");
+
+const bloqueSegunda = document.getElementById("bloqueSegundaNacionalidad");
+const segundaNacionalidad = document.getElementById("segundaNacionalidad");
+const campoTieneTercera = document.getElementById("campoTieneTercera");
+const bloqueTercera = document.getElementById("bloqueTerceraNacionalidad");
+const terceraNacionalidad = document.getElementById("terceraNacionalidad");
+
+const seccionFormulario = document.getElementById("formulario");
+const seccionRevision = document.getElementById("revision");
+const seccionResultado = document.getElementById("resultado");
+
+const resumen = document.getElementById("resumen");
+const datosJustificante = document.getElementById("datosJustificante");
+const errores = document.getElementById("errores");
+const errorRevision = document.getElementById("errorRevision");
+
+const fechaNacimiento = document.getElementById("fechaNacimiento");
+fechaNacimiento.max = new Date().toISOString().split("T")[0];
+
+function configurarCampo(bloque, control, mostrar, obligatorio = false) {
+    bloque.classList.toggle("oculto", !mostrar);
+    control.required = mostrar && obligatorio;
+
+    if (!mostrar) {
+        control.value = "";
+    }
+}
+
+tipoDocumento.addEventListener("change", () => {
+    configurarCampo(
+        campoOtroDocumento,
+        detalleDocumento,
+        tipoDocumento.value === "Otro",
+        true
+    );
+});
+
+estadoCivil.addEventListener("change", () => {
+    const esCasado = estadoCivil.value === "Casado/a";
+
+    configurarCampo(
+        bloqueConyuge,
+        nacionalidadConyuge,
+        esCasado,
+        true
+    );
+});
+
+dobleNacionalidad.addEventListener("change", actualizarNacionalidades);
+
+function actualizarNacionalidades() {
+    const tieneSegunda = dobleNacionalidad.value === "Sí";
+
+    configurarCampo(
+        bloqueSegunda,
+        segundaNacionalidad,
+        tieneSegunda,
+        true
+    );
+
+    configurarCampo(
+        campoTieneTercera,
+        tieneTercera,
+        tieneSegunda,
+        true
+    );
+
+    if (!tieneSegunda) {
+        configurarCampo(
+            bloqueTercera,
+            terceraNacionalidad,
+            false,
+            false
+        );
+    } else {
+        actualizarTercera();
+    }
+}
+
+tieneTercera.addEventListener("change", actualizarTercera);
+
+function actualizarTercera() {
+    const mostrar = dobleNacionalidad.value === "Sí" &&
+                    tieneTercera.value === "Sí";
+
+    configurarCampo(
+        bloqueTercera,
+        terceraNacionalidad,
+        mostrar,
+        true
+    );
+}
+
+function valor(nombre) {
+    const elemento = formulario.elements.namedItem(nombre);
+
+    if (!elemento) {
+        return "";
+    }
+
+    if (elemento instanceof RadioNodeList) {
+        return elemento.value || "";
+    }
+
+    if (elemento.type === "checkbox") {
+        return elemento.checked ? "Sí" : "No";
+    }
+
+    return (elemento.value || "").trim();
+}
+
+function textoSeguro(texto) {
+    return String(texto)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function fila(etiqueta, contenido) {
+    return `
+        <tr>
+            <th>${textoSeguro(etiqueta)}</th>
+            <td>${textoSeguro(contenido || "No indicado")}</td>
+        </tr>
+    `;
+}
+
+function tabla(titulo, filas) {
+    return `
+        <div class="resumen-seccion">
+            <h3>${textoSeguro(titulo)}</h3>
+            <table class="resumen-tabla">
+                <tbody>${filas}</tbody>
+            </table>
+        </div>
+    `;
+}
+
+function recogerDatos() {
+    const tipo = valor("tipoDocumento");
+    const nacionalidades = [valor("nacionalidadPrincipal")];
+
+    if (valor("dobleNacionalidad") === "Sí") {
+        nacionalidades.push(valor("segundaNacionalidad"));
+
+        if (valor("tieneTercera") === "Sí") {
+            nacionalidades.push(valor("terceraNacionalidad"));
+        }
+    }
+
+    return {
+        personales: [
+            ["Nombre", valor("nombre")],
+            ["Apellidos", valor("apellidos")],
+            ["Fecha de nacimiento", valor("fechaNacimiento")],
+            ["Lugar de nacimiento", valor("lugarNacimiento")],
+            [
+                "Tipo de documento",
+                tipo === "Otro" ? valor("detalleDocumento") : tipo
+            ],
+            ["Número de documento", valor("numeroDocumento")]
+        ],
+
+        residenciaEstadoCivil: [
+            ["Lugar de residencia", valor("residencia")],
+            ["Estado civil", valor("estadoCivil")],
+            ...(valor("estadoCivil") === "Casado/a"
+                ? [["¿El cónyuge posee la nacionalidad de Patoburgo?",
+                    valor("nacionalidadConyuge")]]
+                : [])
+        ],
+
+        nacionalidades: [
+            ["Nacionalidad principal", valor("nacionalidadPrincipal")],
+            ["¿Posee otras nacionalidades?", valor("dobleNacionalidad")],
+            ...(valor("dobleNacionalidad") === "Sí"
+                ? [
+                    ["Segunda nacionalidad", valor("segundaNacionalidad")],
+                    ...(valor("tieneTercera") === "Sí"
+                        ? [["Tercera nacionalidad", valor("terceraNacionalidad")]]
+                        : [])
+                ]
+                : [])
+        ],
+
+        conocimientos: [
+            ["Capital de Patoburgo", valor("capital")],
+            ["Institución legislativa", valor("legislativo")],
+            ["Norma jurídica fundamental", valor("norma")]
+        ],
+
+        declaraciones: [
+            ["Veracidad de los datos", valor("declaracionDatos")],
+            ["Exactitud de identificación y nacionalidad", valor("declaracionDocumentos")],
+            ["Compromiso normativo", valor("declaracionCompromiso")]
+        ]
+    };
+}
+
+function construirResumen(datos) {
+    let html = "";
+
+    html += tabla(
+        "1. Datos personales",
+        datos.personales.map(([a, b]) => fila(a, b)).join("")
+    );
+
+    html += tabla(
+        "2. Residencia y estado civil",
+        datos.residenciaEstadoCivil.map(([a, b]) => fila(a, b)).join("")
+    );
+
+    html += tabla(
+        "3. Nacionalidad",
+        datos.nacionalidades.map(([a, b]) => fila(a, b)).join("")
+    );
+
+    html += tabla(
+        "4. Conocimientos generales",
+        datos.conocimientos.map(([a, b]) => fila(a, b)).join("")
+    );
+
+    html += tabla(
+        "5. Declaraciones",
+        datos.declaraciones.map(([a, b]) => fila(a, b)).join("")
+    );
+
+    return html;
+}
+
+formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    errores.textContent = "";
+
+    if (!formulario.reportValidity()) {
+        return;
+    }
+
+    const datos = recogerDatos();
+
+    const listaNacionalidades = datos.nacionalidades
+        .filter(([etiqueta]) => etiqueta.toLowerCase().includes("nacionalidad"))
+        .map(([, nacionalidad]) => nacionalidad.trim().toLocaleLowerCase());
+
+    if (new Set(listaNacionalidades).size !== listaNacionalidades.length) {
+        errores.textContent =
+            "Ha indicado una nacionalidad más de una vez. Revise los campos.";
+        return;
+    }
+
+    if (new Date(valor("fechaNacimiento")) > new Date()) {
+        errores.textContent = "La fecha de nacimiento no puede ser futura.";
+        return;
+    }
+
+    resumen.innerHTML = construirResumen(datos);
+
+    seccionFormulario.classList.add("oculto");
+    seccionResultado.classList.add("oculto");
+    seccionRevision.classList.remove("oculto");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("editar").addEventListener("click", () => {
+    seccionRevision.classList.add("oculto");
+    seccionFormulario.classList.remove("oculto");
+    errorRevision.textContent = "";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("confirmar").addEventListener("click", () => {
+    errorRevision.textContent = "";
+
+    const boton = document.getElementById("confirmar");
+    boton.disabled = true;
+
+    try {
+        const ahora = new Date();
+        const anio = ahora.getFullYear();
+        const clave = "patoburgo_contador_" + anio;
+
+        let contador = Number(localStorage.getItem(clave) || "0");
+        contador++;
+
+        localStorage.setItem(clave, String(contador));
+
+        const numero = "PAT-" + anio + "-" +
+            String(contador).padStart(6, "0");
+
+        document.getElementById("numeroExpediente").textContent = numero;
+
+        const datos = recogerDatos();
+
+        const fechaHora = ahora.toLocaleString("es-ES", {
+            dateStyle: "long",
+            timeStyle: "short"
+        });
+
+        datosJustificante.innerHTML =
+            `<p><strong>Número de expediente:</strong> ${
+                textoSeguro(numero)
+            }</p>` +
+            construirResumen(datos);
+
+        document.getElementById("fechaPresentacion").textContent =
+            "Fecha y hora de presentación: " + fechaHora;
+
+        seccionRevision.classList.add("oculto");
+        seccionFormulario.classList.add("oculto");
+        seccionResultado.classList.remove("oculto");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+    } catch (error) {
+        errorRevision.textContent =
+            "No ha sido posible generar el número de expediente. " +
+            "Compruebe que el navegador permite almacenar datos e inténtelo de nuevo.";
+
+        boton.disabled = false;
+    }
+});
+
+document.getElementById("imprimir").addEventListener("click", () => {
+    window.print();
+});
+
+document.getElementById("nuevaSolicitud").addEventListener("click", () => {
+    formulario.reset();
+
+    configurarCampo(campoOtroDocumento, detalleDocumento, false);
+    configurarCampo(bloqueConyuge, nacionalidadConyuge, false);
+    configurarCampo(bloqueSegunda, segundaNacionalidad, false);
+    configurarCampo(campoTieneTercera, tieneTercera, false);
+    configurarCampo(bloqueTercera, terceraNacionalidad, false);
+
+    errores.textContent = "";
+    errorRevision.textContent = "";
+
+    document.getElementById("confirmar").disabled = false;
+
+    seccionResultado.classList.add("oculto");
+    seccionRevision.classList.add("oculto");
+    seccionFormulario.classList.remove("oculto");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+
+</body>
+</html>
