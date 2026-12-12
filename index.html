@@ -9,9 +9,7 @@
 <style>
 :root {
     --azul: #000080;
-    --azul-claro: #dce5f4;
     --gris: #c0c0c0;
-    --borde: #808080;
     --papel: #f5f2e8;
 }
 
@@ -192,9 +190,7 @@ fieldset {
     margin-top: 8px;
 }
 
-.opciones label {
-    font-weight: normal;
-}
+.opciones label { font-weight: normal; }
 
 .ayuda {
     font-size: 14px;
@@ -219,7 +215,6 @@ fieldset {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    position: relative;
 }
 
 .marco-foto img {
@@ -325,23 +320,31 @@ fieldset {
 @media (max-width: 720px) {
     body { padding: 4px; }
 
-    .cabecera-interior { flex-wrap: wrap; justify-content: center; }
+    .cabecera-interior {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 
     .titulo { min-width: 180px; }
-
     .lema { width: 100%; }
 
-    .contenido { grid-template-columns: 1fr; padding: 8px; }
+    .contenido {
+        grid-template-columns: 1fr;
+        padding: 8px;
+    }
 
     .lateral { order: 2; }
 
     .cuadricula { grid-template-columns: 1fr; }
-
     .campo.completo { grid-column: auto; }
 
     .fotografia { grid-template-columns: 1fr; }
 
-    .marco-foto { max-width: 240px; width: 100%; margin: auto; }
+    .marco-foto {
+        max-width: 240px;
+        width: 100%;
+        margin: auto;
+    }
 
     .botones-foto { grid-template-columns: 1fr; }
 
@@ -355,7 +358,10 @@ fieldset {
 @media print {
     body { background: white; padding: 0; }
 
-    .contenedor { border: 0; box-shadow: none; }
+    .contenedor {
+        border: 0;
+        box-shadow: none;
+    }
 
     .cabecera, .pie {
         print-color-adjust: exact;
@@ -368,9 +374,7 @@ fieldset {
     }
 
     .contenido { display: block; padding: 0; }
-
     #resultadoPanel { border: 0; }
-
     .panel { break-inside: avoid; }
 
     .foto-resultado { max-height: 180px; }
@@ -416,9 +420,7 @@ fieldset {
     <p><strong>República de Castelo</strong></p>
     <p>Un Estado, una ciudadanía, un futuro común.</p>
     <hr>
-    <p class="ayuda">
-        Formulario demostrativo de solicitud de nacionalidad.
-    </p>
+    <p>Portal de atención al ciudadano.</p>
 </aside>
 
 <main>
@@ -431,12 +433,6 @@ fieldset {
         cumplimente los siguientes apartados. Revise sus datos antes
         de confirmar la solicitud.
     </p>
-
-    <div class="aviso">
-        <strong>Nota:</strong> este formulario es una demostración.
-        Los datos y las fotografías no se envían a ningún organismo
-        ni se guardan en un registro central.
-    </div>
 
     <form id="formSolicitud">
 
@@ -579,11 +575,8 @@ fieldset {
                     </button>
                 </div>
 
-                <input
-                    class="oculto"
-                    type="file"
-                    id="archivoFoto"
-                    accept="image/jpeg,image/png,image/webp">
+                <input class="oculto" type="file" id="archivoFoto"
+                       accept="image/jpeg,image/png,image/webp">
 
                 <p class="ayuda">Formatos admitidos: JPG, PNG y WEBP.</p>
                 <p class="ayuda">Procure utilizar una imagen frontal y bien iluminada.</p>
@@ -596,9 +589,7 @@ fieldset {
 
         <div class="panel oculto" id="panelCamara">
             <h4>Captura fotográfica</h4>
-            <p class="ayuda">
-                Si el navegador lo solicita, permita el acceso a la cámara.
-            </p>
+            <p class="ayuda">Permita el acceso a la cámara si el navegador lo solicita.</p>
             <video id="videoCamara" class="video-camara" autoplay playsinline></video>
 
             <div class="acciones">
@@ -672,12 +663,8 @@ fieldset {
     </section>
 
     <div class="acciones">
-        <button class="boton boton-principal" type="submit">
-            Revisar solicitud
-        </button>
-        <button class="boton" type="reset">
-            Borrar formulario
-        </button>
+        <button class="boton boton-principal" type="submit">Revisar solicitud</button>
+        <button class="boton" type="reset">Borrar formulario</button>
     </div>
 
     </form>
@@ -685,33 +672,21 @@ fieldset {
 
 <section class="panel oculto" id="resultadoPanel">
     <h2 class="barra">Revisión de la solicitud</h2>
-
-    <p>
-        Compruebe los datos siguientes antes de confirmar. Esta página
-        permite realizar una demostración de la tramitación.
-    </p>
-
+    <p>Compruebe los datos siguientes antes de confirmar la solicitud.</p>
     <div id="resumen"></div>
 
-    <div class="aviso">
-        Esta confirmación es únicamente visual. No genera un expediente
-        oficial ni transmite la solicitud a ninguna entidad.
-    </div>
-
     <div class="acciones no-imprimir">
-        <button class="boton" type="button" id="volverEditar">
-            Volver y corregir
-        </button>
+        <button class="boton" type="button" id="volverEditar">Volver y corregir</button>
         <button class="boton boton-principal" type="button" id="botonConfirmar">
-            Confirmar demostración
+            Confirmar solicitud
         </button>
     </div>
 </section>
 
 <section class="panel oculto" id="justificante">
-    <h2 class="barra">República de Castelo — Justificante demostrativo</h2>
+    <h2 class="barra">República de Castelo — Justificante de solicitud</h2>
     <p><strong>Solicitud de nacionalidad</strong></p>
-    <p>La siguiente representación confirma que se ha completado el recorrido de demostración del formulario.</p>
+    <p>Se ha completado el procedimiento de solicitud de nacionalidad.</p>
     <div id="datosJustificante"></div>
 
     <div class="acciones no-imprimir">
@@ -719,7 +694,7 @@ fieldset {
             Imprimir justificante
         </button>
         <button class="boton" type="button" id="nuevaSolicitud">
-            Volver al formulario
+            Nueva solicitud
         </button>
     </div>
 </section>
@@ -727,13 +702,13 @@ fieldset {
 <section class="panel" id="informacion">
     <h2 class="barra">Información general</h2>
     <p>
-        Bienvenido al portal de la República de Castelo. Este sitio
-        presenta el diseño de un procedimiento de solicitud de nacionalidad,
-        incluidos sus datos personales, documentación gráfica y declaraciones.
+        La República de Castelo pone a disposición de los ciudadanos
+        información relativa a los procedimientos de nacionalidad,
+        documentación personal y requisitos generales.
     </p>
     <p>
-        La web es un demostrador estático. No envía ni registra solicitudes.
-        Las fotografías se procesan en el navegador para mostrar su vista previa.
+        Para completar la solicitud, cumplimente los apartados del formulario
+        y revise cuidadosamente la información antes de confirmar.
     </p>
 </section>
 
@@ -773,12 +748,7 @@ function configurarCampo(idBloque, idControl, mostrar, obligatorio = false) {
 }
 
 document.getElementById("documentoTipo").addEventListener("change", function () {
-    configurarCampo(
-        "otroDocumentoBloque",
-        "otroDocumento",
-        this.value === "Otro",
-        true
-    );
+    configurarCampo("otroDocumentoBloque", "otroDocumento", this.value === "Otro", true);
 });
 
 document.getElementById("estadoCivil").addEventListener("change", function () {
@@ -819,6 +789,7 @@ function borrarFoto() {
     fotoPrevia.removeAttribute("src");
     fotoPrevia.classList.add("oculto");
     sinFoto.classList.remove("oculto");
+    quitarFoto.classList.add("oculto");
     archivoFoto.value = "";
 }
 
@@ -900,9 +871,9 @@ document.getElementById("capturarFoto").addEventListener("click", () => {
 
     lienzoFoto.width = videoCamara.videoWidth;
     lienzoFoto.height = videoCamara.videoHeight;
-
-    const contexto = lienzoFoto.getContext("2d");
-    contexto.drawImage(videoCamara, 0, 0);
+    lienzoFoto.getContext("2d").drawImage(
+        videoCamara, 0, 0, lienzoFoto.width, lienzoFoto.height
+    );
 
     establecerFoto(lienzoFoto.toDataURL("image/jpeg", 0.88));
     cerrarCamara();
@@ -953,9 +924,7 @@ function recogerDatos() {
 }
 
 function construirResumen() {
-    const datos = recogerDatos();
-
-    let html = datos.map(([etiqueta, dato]) => `
+    let html = recogerDatos().map(([etiqueta, dato]) => `
         <div class="resultado-dato">
             <strong>${textoSeguro(etiqueta)}:</strong>
             ${textoSeguro(dato)}
@@ -975,7 +944,6 @@ function construirResumen() {
 
 formulario.addEventListener("submit", evento => {
     evento.preventDefault();
-
     cerrarCamara();
 
     document.getElementById("resumen").innerHTML = construirResumen();
@@ -992,6 +960,7 @@ formulario.addEventListener("submit", evento => {
 document.getElementById("volverEditar").addEventListener("click", () => {
     mostrarBloque("resultadoPanel", false);
     mostrarBloque("formularioPanel", true);
+
     document.getElementById("formularioPanel").scrollIntoView({
         behavior: "smooth",
         block: "start"
@@ -999,8 +968,7 @@ document.getElementById("volverEditar").addEventListener("click", () => {
 });
 
 document.getElementById("botonConfirmar").addEventListener("click", () => {
-    document.getElementById("datosJustificante").innerHTML =
-        construirResumen();
+    document.getElementById("datosJustificante").innerHTML = construirResumen();
 
     mostrarBloque("resultadoPanel", false);
     mostrarBloque("formularioPanel", false);
