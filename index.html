@@ -388,7 +388,7 @@ fieldset {
     <div class="cabecera-interior">
         <img
             class="bandera"
-            src="bandera-castelo.svg"
+            src="bandera-castelo.jpeg"
             alt="Bandera de la República de Castelo">
 
         <div class="titulo">
@@ -609,32 +609,32 @@ fieldset {
 
         <div class="cuadricula">
             <div class="campo completo">
-                <label for="capital">¿Cuál es la capital de Castelo?</label>
-                <select id="capital" name="capital" required>
+                <label for="pregunta1">Pregunta 1: Escoja uno de los siguientes tríos (conceptos que se ordenan de tres en tres)</label>
+                <select id="pregunta1" name="pregunta1" required>
                     <option value="">Seleccione una respuesta</option>
-                    <option value="Castelópolis">Castelópolis</option>
-                    <option value="Monteluz">Monteluz</option>
-                    <option value="Puerto Real">Puerto Real</option>
+                    <option value="a) Las tres edades históricas (edad antigua, edad media y edad moderna)">a) Las tres edades históricas (edad antigua, edad media y edad moderna)</option>
+                    <option value="b) El helado napolitano">b) El helado napolitano</option>
+                    <option value="c) Los tres golpes para llamar a la puerta">c) Los tres golpes para llamar a la puerta</option>
                 </select>
             </div>
 
             <div class="campo completo">
-                <label for="institucion">¿Qué institución representa al poder legislativo?</label>
-                <select id="institucion" name="institucion" required>
+                <label for="pregunta2">Pregunta 2: ¿Cuáles son los valores de la República de Castelo?</label>
+                <select id="pregunta2" name="pregunta2" required>
                     <option value="">Seleccione una respuesta</option>
-                    <option value="Asamblea Nacional">Asamblea Nacional</option>
-                    <option value="Tribunal Supremo">Tribunal Supremo</option>
-                    <option value="Consejo Municipal">Consejo Municipal</option>
+                    <option value="a) Libertad, justicia e igualdad">a) Libertad, justicia e igualdad</option>
+                    <option value="b) Derechos fundamentales, individualismo y meritocracia">b) Derechos fundamentales, individualismo y meritocracia</option>
+                    <option value="c) Valor absoluto">c) Valor absoluto</option>
                 </select>
             </div>
 
             <div class="campo completo">
-                <label for="constitucion">¿Qué norma ocupa la posición suprema del ordenamiento jurídico?</label>
-                <select id="constitucion" name="constitucion" required>
+                <label for="pregunta3">Pregunta 3: ¿Cuál es la montaña más alta del mundo?</label>
+                <select id="pregunta3" name="pregunta3" required>
                     <option value="">Seleccione una respuesta</option>
-                    <option value="Constitución">La Constitución</option>
-                    <option value="Reglamento local">Un reglamento local</option>
-                    <option value="Ordenanza">Una ordenanza</option>
+                    <option value="a) Teide">a) Teide</option>
+                    <option value="b) Everest">b) Everest</option>
+                    <option value="c) Kilimanjaro">c) Kilimanjaro</option>
                 </select>
             </div>
         </div>
@@ -916,9 +916,9 @@ function recogerDatos() {
         ["Otra nacionalidad", radioSeleccionado("otraNacionalidad")],
         ["Segunda nacionalidad", valor("segundaNacionalidad") || "No indicada"],
         ["Tercera nacionalidad", valor("terceraNacionalidad") || "No indicada"],
-        ["Capital", valor("capital")],
-        ["Institución legislativa", valor("institucion")],
-        ["Norma suprema", valor("constitucion")]
+        ["Pregunta 1", valor("pregunta1")],
+        ["Pregunta 2", valor("pregunta2")],
+        ["Pregunta 3", valor("pregunta3")]
     ];
 }
 
